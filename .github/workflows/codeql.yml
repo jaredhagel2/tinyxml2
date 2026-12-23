@@ -21,6 +21,8 @@ jobs:
           languages: c-cpp
           build-mode: manual
           queries: security-and-quality
+          # Queries the suite leaves out because they have no precision rating
+          packs: codeql/cpp-queries:Critical/FileNeverClosed.ql,codeql/cpp-queries:Critical/FileMayNotBeClosed.ql,codeql/cpp-queries:Critical/NotInitialised.ql,codeql/cpp-queries:Critical/MemoryNeverFreed.ql
       - name: Build
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
